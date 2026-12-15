@@ -6,9 +6,9 @@
   "idx_ma10": 3636.77,
   "idx_ma20": 3602.09,
   "up_ratio_pct": 41.2,
-  "elapsed_sec": 3.91,
+  "elapsed_sec": 1.68,
   "session_note": "当前为收盘/休市后最新报价（均线基底已同步至 2026-12-15）",
-  "exported_at": "2026-12-15 18:35:30",
+  "exported_at": "2026-12-15 19:00:04",
   "P1_sharpe_ma10_trail8": {
     "regime": "逃顶空仓（上证跌破 MA10 3636.8）",
     "picks": []
