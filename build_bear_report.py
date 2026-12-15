@@ -188,7 +188,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span class="brand-code">STRESS TEST //</span>
         <span>剔除牛市 · 纯熊市与震荡市专项体检</span>
       </div>
-      <span class="badge">排除 24.924 与 25~26 两波大涨 · 严测 736 天纯非牛市</span>
+      <span class="badge">排除 24.924(至11.08) 与 25.06~26.06 两波完整牛市 · 严测 674 天纯非牛市</span>
     </div>
     <div class="controls">
       <button class="btn" id="btnTheme">☀️ 亮白模式</button>
@@ -236,7 +236,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <th>①23暴跌</th>
             <th>②24磨底</th>
             <th>③924后震荡</th>
-            <th>④26大跌</th>
+            <th>④26真大跌</th>
             <th>全4年收益</th>
             <th>4年回撤</th>
           </tr>
@@ -380,10 +380,11 @@ function renderChart() {
   const winObj = DATA.test_windows.find(w => w.key === curWin);
   document.getElementById("chartTitle").textContent = `📈 ${winObj.label} · 累计收益率对比曲线`;
   document.getElementById("chartSub").textContent = curWin === "ex_bull"
-    ? "已完全剔除 2024.09.19~10.08 与 2025.07~2026.05 两波牛市大涨，仅用其余 736 天纯震荡与大跌日做复利拼接"
-    : (curWin === "full_4y" ? "完整 955 天走势（阴影区为被剔除测试的两波大涨区间）" : `真实区间 ${winObj.start} ~ ${winObj.end} 逐日复利走势`);
+    ? "已完全剔除 2024.09.19~11.08 与 2025.06.23~26.06.30 两波完整牛市主升浪，仅用其余 674 天纯震荡与大跌日做复利拼接"
+    : (curWin === "full_4y" ? "完整 955 天走势（阴影区为已剔除的两波完整牛市主升浪）" : `真实区间 ${winObj.start} ~ ${winObj.end} 逐日复利走势`);
 
   let axisDates = [];
+  const bullLabels = ["牛市① 924主升", "牛市② 25~26主升"];
   const series = rows.map(r => {
     const sl = buildSliceSeries(r.data.navs, curWin);
     if (!axisDates.length) axisDates = sl.dates;
@@ -399,8 +400,9 @@ function renderChart() {
     if (curWin === "full_4y" && isBench) {
       s.markArea = {
         silent: true,
-        itemStyle: { color: "rgba(245, 158, 11, 0.10)" },
-        data: DATA.bull_ranges.map(([a, b]) => [{ name: "剔除的大涨区间", xAxis: a }, { xAxis: b }])
+        itemStyle: { color: "rgba(245, 158, 11, 0.11)" },
+        label: { show: true, position: "insideTop", distance: 6, color: "#F59E0B", fontSize: 11, fontWeight: 700 },
+        data: DATA.bull_ranges.map(([a, b], idx) => [{ name: bullLabels[idx] || "大涨区间", xAxis: a }, { xAxis: b }])
       };
     }
     return s;
@@ -415,8 +417,8 @@ function renderChart() {
   cmpChart.setOption({
     backgroundColor: "transparent",
     tooltip: { trigger: "axis", backgroundColor: bgTip, borderColor: borderCol, textStyle: { color: textCol, fontSize: 12 } },
-    legend: { top: 0, textStyle: { color: axisCol, fontSize: 11.5 } },
-    grid: { left: 54, right: 18, top: 38, bottom: 28 },
+    legend: { top: 2, textStyle: { color: axisCol, fontSize: 11.5 } },
+    grid: { left: 54, right: 18, top: 52, bottom: 28 },
     xAxis: { type: "category", data: axisDates, boundaryGap: false, axisLabel: { color: axisCol, fontSize: 11 } },
     yAxis: { type: "value", axisLabel: { color: axisCol, formatter: "{value}%" }, splitLine: { lineStyle: { type: "dashed", color: splitCol } } },
     series
@@ -472,7 +474,7 @@ function renderManuals() {
     return `<div class="s-card ${isAnti ? "anti" : ""}">
       <h3>
         <span>${s.name}</span>
-        <span class="${isAnti ? "tag-anti" : "tag-new"}">${s.tag} · 非牛736天 ${fmtR(w.ex_bull.ret_pct)} / 回撤 ${w.ex_bull.mdd_pct.toFixed(2)}%</span>
+        <span class="${isAnti ? "tag-anti" : "tag-new"}">${s.tag} · 纯非牛674天 ${fmtR(w.ex_bull.ret_pct)} / 回撤 ${w.ex_bull.mdd_pct.toFixed(2)}%</span>
       </h3>
       <p><span class="lbl">核心思路：</span>${s.manual.summary}</p>
       <p><span class="lbl">操作频率：</span>${s.manual.when}</p>
