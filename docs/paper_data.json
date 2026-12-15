@@ -1,0 +1,63 @@
+{
+  "quote_time": "2026-12-15 16:14:27",
+  "base_idx_close": 3627.56,
+  "idx_close": 3627.56,
+  "idx_ret_pct": -0.14,
+  "idx_nav_now": 1.0,
+  "initial_capital": 100000.0,
+  "init_date": "2026-12-15",
+  "total_equity": 100000.0,
+  "total_cash": 100000.0,
+  "total_mv": 0.0,
+  "pos_ratio": 0.0,
+  "day_pnl": 0.0,
+  "day_ret": 0.0,
+  "cum_pnl": 0.0,
+  "cum_ret": 0.0,
+  "sub_wave": {
+    "name": "子仓A · 策略2 (量价共振MA20波段)",
+    "initial_cash": 50000.0,
+    "cash": 50000.0,
+    "equity": 50000.0,
+    "ret": 0.0,
+    "pos_count": 0
+  },
+  "sub_tail": {
+    "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
+    "initial_cash": 50000.0,
+    "cash": 50000.0,
+    "equity": 50000.0,
+    "ret": 0.0,
+    "pos_count": 0
+  },
+  "positions": [],
+  "trades": [],
+  "action_logs": [
+    {
+      "date": "2026-12-15",
+      "time": "17:45",
+      "step": "INIT",
+      "idx_info": "上证基准 3627.56",
+      "summary": "10万元真实模拟盘正式建账启动（子仓A波段5万 + 子仓B尾盘5万，全部现金待命，下一交易日起严格按实时行情撮合）。",
+      "actions": []
+    }
+  ],
+  "equity_history": [
+    {
+      "date": "2026-12-15",
+      "total_equity": 100000.0,
+      "wave_equity": 50000.0,
+      "tail_equity": 50000.0,
+      "idx_close": 3627.56,
+      "idx_nav": 1.0,
+      "total_nav": 1.0,
+      "day_pnl": 0.0,
+      "day_ret": 0.0,
+      "cum_pnl": 0.0,
+      "cum_ret": 0.0,
+      "pos_ratio": 0.0
+    }
+  ],
+  "exported_at": "2026-12-15 18:35:30",
+  "hosting_mode": "static"
+}

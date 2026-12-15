@@ -1,0 +1,86 @@
+name: 10万元A股模拟盘自动操盘与网页更新
+
+on:
+  schedule:
+    # 周一至周五 UTC 05:55 = 北京时间 13:55（卡点等到 14:00 执行子仓B尾盘选股买入）
+    - cron: '55 5 * * 1-5'
+    # 周一至周五 UTC 06:47 = 北京时间 14:47（卡点等到 14:52 执行子仓B清仓与子仓A波段调仓）
+    - cron: '47 6 * * 1-5'
+    # 周一至周五 UTC 07:02 = 北京时间 15:02（卡点等到 15:05 执行收盘记账与净值更新）
+    - cron: '02 7 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: '手动触发执行动作'
+        required: true
+        default: 'export-static'
+        type: choice
+        options:
+          - export-static
+          - '1400'
+          - '1452'
+          - '1505'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading-run
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 检出仓库代码与模拟盘账本
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安装运行依赖
+        run: pip install -r requirements.txt
+
+      - name: 执行模拟盘策略并生成静态网站数据
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            case "${{ github.event.schedule }}" in
+              "55 5 * * 1-5")
+                python -u paper_trader.py --step 1400 --wait-until 14:00
+                ;;
+              "47 6 * * 1-5")
+                python -u paper_trader.py --step 1452 --wait-until 14:52
+                ;;
+              "02 7 * * 1-5")
+                python -u paper_trader.py --step 1505 --wait-until 15:05
+                ;;
+              *)
+                python -u paper_trader.py --export-static
+                ;;
+            esac
+          else
+            ACT="${{ inputs.action }}"
+            if [ "$ACT" = "export-static" ] || [ -z "$ACT" ]; then
+              python -u paper_trader.py --export-static
+            else
+              python -u paper_trader.py --step "$ACT"
+            fi
+          fi
+
+      - name: 自动提交最新账本与公网网页数据
+        run: |
+          if [ -n "$(git status --porcelain data/ docs/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/paper_account.json data/live_base_recent.parquet data/sh000001_daily_4y.parquet docs/paper_data.json docs/live_signal.json
+            git commit -m "chore(paper): 自动更新模拟盘与网页数据"
+            git push || (git pull --rebase && git push)
+          else
+            echo "账本与网页数据无变化，跳过提交。"
+          fi

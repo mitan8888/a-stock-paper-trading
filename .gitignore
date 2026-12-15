@@ -1,0 +1,16 @@
+# 数据目录仅保留云端自动操盘必需的轻量基础文件与账本
+data/*
+!data/stock_pool.parquet
+!data/sh000001_daily_4y.parquet
+!data/live_base_recent.parquet
+!data/paper_account.json
+
+# 本地生成与临时缓存文件
+results/
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

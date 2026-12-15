@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>10万元真实模拟盘实时操盘实况</title>
+<script src="./echarts.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js';document.head.appendChild(s);"></script>
+<style>
+  :root {
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --border: #E4E7EC;
+    --text: #101828;
+    --muted: #667085;
+    --primary: #1570EF;
+    --up: #D92D20;
+    --down: #079455;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container { max-width: 1340px; margin: 0 auto; padding: 20px 20px 48px; }
+  .header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .header h1 { margin: 0; font-size: 24px; font-weight: 800; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 16px;
+  }
+  .btn-nav {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+    text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid var(--border);
+    background: #FFF; color: #344054; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #FFF; border-color: var(--primary); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(190px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .sub-grid { grid-template-columns: 1fr; } }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .kpi-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
+  .kpi-sub { font-size: 12.5px; color: var(--muted); }
+  .up { color: var(--up); }
+  .dn { color: var(--down); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .tag-live { background: #ECFDF3; color: #079455; border: 1px solid #ABEFC6; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #EAECF0; white-space: nowrap; }
+  th { background: #F9FAFB; color: #475467; font-size: 12.5px; }
+  th:first-child, td:first-child { text-align: left; }
+  .log-item {
+    padding: 10px 12px; border-left: 3px solid #1570EF; background: #F8FAFC;
+    border-radius: 6px; margin-bottom: 8px; font-size: 13px;
+  }
+  .log-time { font-weight: 700; color: #1849A9; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>🤖 10万元真实模拟盘 · 实盘实时操盘实况</h1>
+      <div class="sub" id="topMeta">正在连接实时报价...</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <label style="font-size:13px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+        <input type="checkbox" id="autoCheck" checked /> ⏱️ 每15秒自动刷新浮盈
+      </label>
+      <button class="btn-nav btn-primary" id="btnRefresh">🔄 立即刷新实时市值</button>
+      <a class="btn-nav" href="./backtest_report.html">📊 4年回测总看板</a>
+      <a class="btn-nav" href="./verify_5min_report.html">🎯 5分钟高精度复验</a>
+    </div>
+  </div>
+
+  <!-- 4张总览 KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-lbl">实时账户总资产（初始 100,000）</div>
+      <div class="kpi-val" id="kEquity">--</div>
+      <div class="kpi-sub" id="kCashMv">--</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">累计净盈亏 / 累计收益率</div>
+      <div class="kpi-val" id="kCumPnl">--</div>
+      <div class="kpi-sub" id="kCumRet">--</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">今日实时盈亏 / 仓位占比</div>
+      <div class="kpi-val" id="kDayPnl">--</div>
+      <div class="kpi-sub" id="kPosRatio">--</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">同期上证指数表现</div>
+      <div class="kpi-val" id="kIdxClose">--</div>
+      <div class="kpi-sub" id="kIdxRel">--</div>
+    </div>
+  </div>
+
+  <!-- 2个子账户拆分 -->
+  <div class="sub-grid">
+    <div class="card" style="border-top:3px solid #1570EF;margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15.5px;" id="wTitle">子仓A · 策略2 (量价共振MA20波段)</strong>
+        <span class="tag tag-live">每天 14:52 操作</span>
+      </div>
+      <div style="margin-top:8px;font-size:13.5px;" id="wBody">--</div>
+      <div style="margin-top:6px;font-size:12px;color:#667085;">规则：上证 > MA20 才买，最多 3 只等权；跌破 MA20 或亏 -6% 止损，大盘破 MA20 逃顶清仓。</div>
+    </div>
+    <div class="card" style="border-top:3px solid #079455;margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15.5px;" id="tTitle">子仓B · 策略3 (14:00尾盘精选+5%止盈)</strong>
+        <span class="tag tag-live">每天 14:00 买 / 次日止盈或 14:52 清</span>
+      </div>
+      <div style="margin-top:8px;font-size:13.5px;" id="tBody">--</div>
+      <div style="margin-top:6px;font-size:12px;color:#667085;">规则：14:00 看强弱买 0/1/2 只；次日盘中赚到 +5% 止盈，未触及则次日尾盘无条件清仓。</div>
+    </div>
+  </div>
+
+  <!-- 每日净值走势对比图 -->
+  <div class="card" style="margin-top:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <div>
+        <h2 style="margin:0;font-size:16.5px;">模拟盘每日净值曲线（总资产 vs 上证指数基准）</h2>
+        <div style="font-size:12.5px;color:#667085;">每天 15:05 自动记账生成真实净值节点，并叠加当下最新盘中实时点位</div>
+      </div>
+    </div>
+    <div id="navChart" style="width:100%;height:340px;"></div>
+  </div>
+
+  <!-- 当前实时持仓 -->
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16.5px;">📦 当前实时持仓明细（含实时浮动盈亏与止盈/止损价）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>所属子仓</th><th>股票</th><th>买入时间</th><th>持股数</th><th>买入成本价</th><th>实时现价</th><th>持仓市值</th><th>实时浮盈(元)</th><th>浮盈%</th><th>止盈/止损参考</th>
+          </tr>
+        </thead>
+        <tbody id="posTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 操盘决策日志 -->
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16.5px;">📝 每日自动化操盘决策日志（每天 14:00 / 14:52 / 15:05 真实记录）</h2>
+    <div id="logsBox"></div>
+  </div>
+
+  <!-- 历史已平仓真实成交流水 -->
+  <div class="card">
+    <h2 style="margin:0 0 12px;font-size:16.5px;">📜 历史已平仓成交流水（已扣除万2.5佣金最低5元 + 印花税万5 + 滑点0.1%）</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>子仓</th><th>股票</th><th>买入时刻</th><th>买价</th><th>卖出时刻</th><th>卖价</th><th>股数</th><th>净盈亏(元)</th><th>净收益率</th><th>手续费</th><th>平仓原因</th>
+          </tr>
+        </thead>
+        <tbody id="trTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+let navChart = null;
+const fmtM = (v, sign = false) => {
+  const s = Math.abs(v).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (v < 0) return "-" + s;
+  return sign && v > 0 ? "+" + s : s;
+};
+const fmtP = (v, sign = true) => (sign && v > 0 ? "+" : "") + (v * 100).toFixed(2) + "%";
+const cls = v => v > 0 ? "up" : (v < 0 ? "dn" : "");
+
+function fetchTencentQuotesJsonp(syms) {
+  return new Promise((resolve, reject) => {
+    const uniq = Array.from(new Set(["sh000001", ...syms.filter(Boolean)]));
+    if (!uniq.length) return resolve({});
+    const sc = document.createElement("script");
+    sc.charset = "gbk";
+    sc.async = true;
+    const timerId = setTimeout(() => {
+      cleanup();
+      reject(new Error("腾讯盘口超时"));
+    }, 5000);
+    function cleanup() {
+      clearTimeout(timerId);
+      if (sc.parentNode) sc.parentNode.removeChild(sc);
+    }
+    sc.onload = () => {
+      cleanup();
+      const out = {};
+      uniq.forEach(sym => {
+        const raw = window["v_" + sym];
+        if (!raw || typeof raw !== "string") return;
+        const parts = raw.split("~");
+        if (parts.length < 32) return;
+        const price = parseFloat(parts[3] || "0");
+        const prevClose = parseFloat(parts[4] || "0");
+        const tsRaw = String(parts[30] || "");
+        if (!isNaN(price) && price > 0) {
+          out[sym] = { price, prevClose: !isNaN(prevClose) && prevClose > 0 ? prevClose : price, tsRaw };
+        }
+      });
+      resolve(out);
+    };
+    sc.onerror = () => {
+      cleanup();
+      reject(new Error("腾讯盘口加载失败"));
+    };
+    sc.src = "https://qt.gtimg.cn/q=" + uniq.join(",") + "&_t=" + Date.now();
+    document.head.appendChild(sc);
+  });
+}
+
+function formatTsRaw(tsRaw) {
+  if (!tsRaw || tsRaw.length < 14) return "";
+  return `${tsRaw.slice(0,4)}-${tsRaw.slice(4,6)}-${tsRaw.slice(6,8)} ${tsRaw.slice(8,10)}:${tsRaw.slice(10,12)}:${tsRaw.slice(12,14)}`;
+}
+
+function recalcWithLiveQuotes(snap, quotes) {
+  const idxQ = quotes["sh000001"];
+  if (!idxQ || idxQ.price <= 0) return null;
+  const d = JSON.parse(JSON.stringify(snap));
+  const qTime = formatTsRaw(idxQ.tsRaw) || d.quote_time;
+  const qDate = qTime.slice(0, 10);
+  d.quote_time = qTime;
+  d.idx_close = +idxQ.price.toFixed(2);
+  d.idx_ret_pct = +((idxQ.price / idxQ.prevClose - 1) * 100).toFixed(2);
+  const baseIdx = d.base_idx_close || (d.equity_history && d.equity_history[0] ? d.equity_history[0].idx_close : idxQ.price);
+  if (baseIdx > 0) d.idx_nav_now = +(idxQ.price / baseIdx).toFixed(5);
+
+  let wMv = 0, tMv = 0;
+  d.positions = (d.positions || []).map(p => {
+    const q = quotes[p.symbol];
+    const curPx = (q && q.price > 0) ? q.price : p.cur_price;
+    const mv = curPx * p.shares;
+    const execSellPx = curPx * (1 - 0.001);
+    const gross = p.shares * execSellPx;
+    const comm = Math.max(5.0, gross * 0.00025);
+    const tax = gross * 0.0005;
+    const estNet = gross - comm - tax;
+    const costTot = p.cost_total != null ? p.cost_total : (p.buy_price * p.shares + Math.max(5.0, p.buy_price * p.shares * 0.00025));
+    const flPnl = estNet - costTot;
+    const flRet = costTot > 0 ? flPnl / costTot : 0;
+    if (p.sub === "sub_wave" || (p.sub_name && p.sub_name.includes("子仓A"))) wMv += mv;
+    else tMv += mv;
+    return {
+      ...p,
+      cur_price: +curPx.toFixed(2),
+      market_value: +mv.toFixed(2),
+      float_pnl: +flPnl.toFixed(2),
+      float_ret: +flRet.toFixed(4)
+    };
+  });
+
+  const wEq = +(d.sub_wave.cash + wMv).toFixed(2);
+  const tEq = +(d.sub_tail.cash + tMv).toFixed(2);
+  const totEq = +(wEq + tEq).toFixed(2);
+  d.sub_wave.equity = wEq;
+  d.sub_wave.ret = +(wEq / d.sub_wave.initial_cash - 1).toFixed(4);
+  d.sub_tail.equity = tEq;
+  d.sub_tail.ret = +(tEq / d.sub_tail.initial_cash - 1).toFixed(4);
+  d.total_mv = +(wMv + tMv).toFixed(2);
+  d.total_equity = totEq;
+  d.pos_ratio = totEq > 0 ? +(d.total_mv / totEq).toFixed(4) : 0;
+
+  let prevEq = d.initial_capital;
+  const hist = d.equity_history || [];
+  for (let i = hist.length - 1; i >= 0; i--) {
+    if (hist[i].date < qDate) { prevEq = hist[i].total_equity; break; }
+  }
+  d.day_pnl = +(totEq - prevEq).toFixed(2);
+  d.day_ret = prevEq > 0 ? +(d.day_pnl / prevEq).toFixed(4) : 0;
+  d.cum_pnl = +(totEq - d.initial_capital).toFixed(2);
+  d.cum_ret = +(d.cum_pnl / d.initial_capital).toFixed(4);
+  return d;
+}
+
+function renderPaper(d, modeLabel) {
+  document.getElementById("topMeta").innerHTML =
+    `<span class="tag tag-live">${modeLabel}</span> 行情时间: <strong>${d.quote_time}</strong> | 建账起始日: ${d.init_date} | 严格 100 股整手 + 真实佣金印花税滑点 + T+1`;
+
+  document.getElementById("kEquity").textContent = fmtM(d.total_equity) + " 元";
+  document.getElementById("kEquity").className = "kpi-val " + cls(d.cum_pnl);
+  document.getElementById("kCashMv").textContent = `现金 ${fmtM(d.total_cash)} 元 · 持仓市值 ${fmtM(d.total_mv)} 元`;
+
+  document.getElementById("kCumPnl").textContent = fmtM(d.cum_pnl, true) + " 元";
+  document.getElementById("kCumPnl").className = "kpi-val " + cls(d.cum_pnl);
+  document.getElementById("kCumRet").textContent = `累计收益率 ${fmtP(d.cum_ret)}`;
+
+  document.getElementById("kDayPnl").textContent = fmtM(d.day_pnl, true) + " 元";
+  document.getElementById("kDayPnl").className = "kpi-val " + cls(d.day_pnl);
+  document.getElementById("kPosRatio").textContent = `今日涨跌 ${fmtP(d.day_ret)} · 当前仓位 ${(d.pos_ratio*100).toFixed(1)}%`;
+
+  document.getElementById("kIdxClose").textContent = d.idx_close.toFixed(2);
+  document.getElementById("kIdxClose").className = "kpi-val " + cls(d.idx_ret_pct);
+  document.getElementById("kIdxRel").textContent = `今日指数 ${d.idx_ret_pct>0?"+":""}${d.idx_ret_pct.toFixed(2)}% · 建账以来 ${fmtP(d.idx_nav_now - 1)}`;
+
+  const sw = d.sub_wave, st = d.sub_tail;
+  document.getElementById("wBody").innerHTML =
+    `子仓资产: <strong class="${cls(sw.ret)}">${fmtM(sw.equity)} 元 (${fmtP(sw.ret)})</strong> | 可用现金: ${fmtM(sw.cash)} 元 | 当前持股: <strong>${sw.pos_count}</strong> 只`;
+  document.getElementById("tBody").innerHTML =
+    `子仓资产: <strong class="${cls(st.ret)}">${fmtM(st.equity)} 元 (${fmtP(st.ret)})</strong> | 可用现金: ${fmtM(st.cash)} 元 | 当前持股: <strong>${st.pos_count}</strong> 只`;
+
+  // 净值图：历史收盘序列 + 若今日盘中未入库则追加实时点
+  const hist = [...d.equity_history];
+  const qDate = d.quote_time.slice(0, 10);
+  if (hist.length === 0 || hist[hist.length - 1].date !== qDate) {
+    hist.push({
+      date: qDate + "(实时)",
+      total_equity: d.total_equity,
+      total_nav: d.total_equity / d.initial_capital,
+      idx_nav: d.idx_nav_now,
+      day_pnl: d.day_pnl
+    });
+  }
+  if (window.echarts) {
+    if (!navChart) navChart = echarts.init(document.getElementById("navChart"));
+    navChart.setOption({
+      tooltip: {
+        trigger: "axis",
+        formatter: ps => {
+          const idx = ps[0].dataIndex;
+          const h = hist[idx];
+          return `<strong>${h.date}</strong><br/>总资产: <strong>${fmtM(h.total_equity)} 元</strong> (${fmtP(h.total_nav - 1)})<br/>上证基准: ${fmtP(h.idx_nav - 1)}`;
+        }
+      },
+      legend: { top: 0, data: ["模拟盘总收益(%)", "上证指数基准(%)"] },
+      grid: { left: 56, right: 20, top: 34, bottom: 28 },
+      xAxis: { type: "category", data: hist.map(h => h.date), boundaryGap: false },
+      yAxis: { type: "value", axisLabel: { formatter: "{value}%" }, splitLine: { lineStyle: { type: "dashed", color: "#EAECF0" } } },
+      series: [
+        { name: "模拟盘总收益(%)", type: "line", showSymbol: true, symbolSize: 6, lineStyle: { width: 2.5, color: "#D92D20" }, itemStyle: { color: "#D92D20" }, areaStyle: { color: "#D92D20", opacity: 0.08 }, data: hist.map(h => +((h.total_nav - 1) * 100).toFixed(2)) },
+        { name: "上证指数基准(%)", type: "line", showSymbol: false, lineStyle: { width: 1.6, type: "dashed", color: "#98A2B3" }, itemStyle: { color: "#98A2B3" }, data: hist.map(h => +((h.idx_nav - 1) * 100).toFixed(2)) }
+      ]
+    });
+  }
+
+  document.getElementById("posTbody").innerHTML = d.positions.length ? d.positions.map(p => {
+    const refStr = p.tp_price ? `止盈 ${p.tp_price.toFixed(2)}` : (p.sl_price ? `止损 ${p.sl_price.toFixed(2)} / MA20` : "--");
+    return `<tr>
+      <td>${p.sub_name}</td>
+      <td><strong>${p.name}</strong> <span style="color:#667085">${p.symbol}</span></td>
+      <td>${p.buy_date} ${p.buy_time}</td>
+      <td>${p.shares}</td>
+      <td>${p.buy_price.toFixed(2)}</td>
+      <td><strong>${p.cur_price.toFixed(2)}</strong></td>
+      <td>${fmtM(p.market_value)}</td>
+      <td class="${cls(p.float_pnl)}"><strong>${fmtM(p.float_pnl, true)}</strong></td>
+      <td class="${cls(p.float_ret)}"><strong>${fmtP(p.float_ret)}</strong></td>
+      <td>${refStr}</td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="10" style="text-align:center;color:#667085;padding:20px;">当前全部空仓持有 100% 现金（等待下一交易日 14:00 / 14:52 信号开仓）</td></tr>`;
+
+  document.getElementById("logsBox").innerHTML = d.action_logs.slice(0, 30).map(lg => `
+    <div class="log-item">
+      <div class="log-time">[${lg.date} ${lg.time}] ${lg.idx_info}</div>
+      <div>${lg.summary}</div>
+    </div>`).join("");
+
+  document.getElementById("trTbody").innerHTML = d.trades.length ? d.trades.map(t => `
+    <tr>
+      <td>${t.sub_name}</td>
+      <td><strong>${t.name}</strong> <span style="color:#667085">${t.symbol}</span></td>
+      <td>${t.buy_date} ${t.buy_time}</td>
+      <td>${t.buy_price.toFixed(2)}</td>
+      <td>${t.sell_date} ${t.sell_time}</td>
+      <td>${t.sell_price.toFixed(2)}</td>
+      <td>${t.shares}</td>
+      <td class="${cls(t.net_pnl)}"><strong>${fmtM(t.net_pnl, true)}</strong></td>
+      <td class="${cls(t.net_return)}"><strong>${fmtP(t.net_return)}</strong></td>
+      <td>${t.fee.toFixed(2)}</td>
+      <td>${t.reason}</td>
+    </tr>`).join("") : `<tr><td colspan="11" style="text-align:center;color:#667085;padding:20px;">建账初期尚无已平仓记录，将在下一交易日盘后自动陆续生成</td></tr>`;
+}
+
+async function loadPaper() {
+  const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
+  if (isLocal) {
+    try {
+      const resp = await fetch("/api/paper_account?t=" + Date.now());
+      if (resp.ok) {
+        const d = await resp.json();
+        renderPaper(d, "⚡ 本地实时连接中");
+        return;
+      }
+    } catch (_) {}
+  }
+
+  try {
+    const resp = await fetch("./paper_data.json?t=" + Date.now());
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const snap = await resp.json();
+    renderPaper(snap, "☁️ 云端托管 · 最新收盘快照");
+
+    try {
+      const heldSyms = (snap.positions || []).map(p => p.symbol);
+      const quotes = await fetchTencentQuotesJsonp(heldSyms);
+      const liveD = recalcWithLiveQuotes(snap, quotes);
+      if (liveD) {
+        renderPaper(liveD, "☁️ 云端托管 · 盘中直连实时报价");
+      }
+    } catch (_) {}
+  } catch (err) {
+    document.getElementById("topMeta").innerHTML = `<span style="color:#D92D20;">账本快照读取失败: ${err.message}</span>`;
+  }
+}
+
+document.getElementById("btnRefresh").addEventListener("click", loadPaper);
+let timer = setInterval(loadPaper, 15000);
+document.getElementById("autoCheck").addEventListener("change", e => {
+  if (timer) { clearInterval(timer); timer = null; }
+  if (e.target.checked) timer = setInterval(loadPaper, 15000);
+});
+window.addEventListener("resize", () => { if (navChart) navChart.resize(); });
+loadPaper();
+</script>
+</body>
+</html>

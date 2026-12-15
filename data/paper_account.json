@@ -1,0 +1,53 @@
+{
+  "initial_capital": 100000.0,
+  "init_date": "2026-12-15",
+  "base_idx_close": 3627.56,
+  "sub_wave": {
+    "id": "P2_volmom_ma20",
+    "name": "子仓A · 策略2 (量价共振MA20波段)",
+    "initial_cash": 50000.0,
+    "cash": 50000.0,
+    "max_slots": 3,
+    "positions": []
+  },
+  "sub_tail": {
+    "id": "P3_tail14_p2_tp5",
+    "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
+    "initial_cash": 50000.0,
+    "cash": 50000.0,
+    "max_slots": 2,
+    "positions": []
+  },
+  "trades": [],
+  "action_logs": [
+    {
+      "date": "2026-12-15",
+      "time": "17:45",
+      "step": "INIT",
+      "idx_info": "上证基准 3627.56",
+      "summary": "10万元真实模拟盘正式建账启动（子仓A波段5万 + 子仓B尾盘5万，全部现金待命，下一交易日起严格按实时行情撮合）。",
+      "actions": []
+    }
+  ],
+  "equity_history": [
+    {
+      "date": "2026-12-15",
+      "total_equity": 100000.0,
+      "wave_equity": 50000.0,
+      "tail_equity": 50000.0,
+      "idx_close": 3627.56,
+      "idx_nav": 1.0,
+      "total_nav": 1.0,
+      "day_pnl": 0.0,
+      "day_ret": 0.0,
+      "cum_pnl": 0.0,
+      "cum_ret": 0.0,
+      "pos_ratio": 0.0
+    }
+  ],
+  "last_steps": {
+    "1400": "2026-12-15",
+    "1452": "2026-12-15",
+    "1505": "2026-12-15"
+  }
+}
