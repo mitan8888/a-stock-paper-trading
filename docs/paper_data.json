@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-15 16:14:27",
+  "quote_time": "2026-12-16 14:00:06",
   "base_idx_close": 3627.56,
-  "idx_close": 3627.56,
-  "idx_ret_pct": -0.14,
-  "idx_nav_now": 1.0,
+  "idx_close": 3627.44,
+  "idx_ret_pct": -0.0,
+  "idx_nav_now": 0.99997,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 100000.0,
-  "total_cash": 100000.0,
-  "total_mv": 0.0,
-  "pos_ratio": 0.0,
-  "day_pnl": 0.0,
-  "day_ret": 0.0,
-  "cum_pnl": 0.0,
-  "cum_ret": 0.0,
+  "total_equity": 99966.97,
+  "total_cash": 78354.97,
+  "total_mv": 21612.0,
+  "pos_ratio": 0.2162,
+  "day_pnl": -33.03,
+  "day_ret": -0.0003,
+  "cum_pnl": -33.03,
+  "cum_ret": -0.0003,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -25,14 +25,42 @@
   "sub_tail": {
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
-    "cash": 50000.0,
-    "equity": 50000.0,
-    "ret": 0.0,
-    "pos_count": 0
+    "cash": 28354.97,
+    "equity": 49966.97,
+    "ret": -0.0007,
+    "pos_count": 1
   },
-  "positions": [],
+  "positions": [
+    {
+      "sub": "sub_tail",
+      "sub_name": "子仓B·尾盘",
+      "symbol": "sz002050",
+      "name": "三花智控",
+      "buy_date": "2026-12-16",
+      "buy_time": "14:00",
+      "shares": 600,
+      "buy_price": 36.07,
+      "cost_total": 21645.03,
+      "cur_price": 36.02,
+      "market_value": 21612.0,
+      "float_pnl": -70.83,
+      "float_ret": -0.0033,
+      "tp_price": 37.83,
+      "sl_price": null
+    }
+  ],
   "trades": [],
   "action_logs": [
+    {
+      "date": "2026-12-16",
+      "time": "14:00",
+      "step": "1400",
+      "idx_info": "上证 3627.44 (-0.00%) | 活跃股上涨 54.4%",
+      "summary": "【子仓B买入】14:00 买入 三花智控(sz002050) 600股 @ 36.07（耗资21645元，预设次日止盈 37.83）",
+      "actions": [
+        "【子仓B买入】14:00 买入 三花智控(sz002050) 600股 @ 36.07（耗资21645元，预设次日止盈 37.83）"
+      ]
+    },
     {
       "date": "2026-12-15",
       "time": "17:45",
@@ -58,6 +86,6 @@
       "pos_ratio": 0.0
     }
   ],
-  "exported_at": "2026-12-15 19:00:04",
+  "exported_at": "2026-12-16 14:00:10",
   "hosting_mode": "static"
 }
