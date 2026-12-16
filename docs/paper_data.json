@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-16 14:52:09",
+  "quote_time": "2026-12-16 15:13:00",
   "base_idx_close": 3627.56,
-  "idx_close": 3621.96,
+  "idx_close": 3622.14,
   "idx_ret_pct": -0.15,
-  "idx_nav_now": 0.99846,
+  "idx_nav_now": 0.99851,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 99822.97,
+  "total_equity": 99828.97,
   "total_cash": 78354.97,
-  "total_mv": 21468.0,
+  "total_mv": 21474.0,
   "pos_ratio": 0.2151,
-  "day_pnl": -177.03,
-  "day_ret": -0.0018,
-  "cum_pnl": -177.03,
-  "cum_ret": -0.0018,
+  "day_pnl": -171.03,
+  "day_ret": -0.0017,
+  "cum_pnl": -171.03,
+  "cum_ret": -0.0017,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -26,8 +26,8 @@
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
     "cash": 28354.97,
-    "equity": 49822.97,
-    "ret": -0.0035,
+    "equity": 49828.97,
+    "ret": -0.0034,
     "pos_count": 1
   },
   "positions": [
@@ -41,16 +41,26 @@
       "shares": 600,
       "buy_price": 36.07,
       "cost_total": 21645.03,
-      "cur_price": 35.78,
-      "market_value": 21468.0,
-      "float_pnl": -214.58,
-      "float_ret": -0.0099,
+      "cur_price": 35.79,
+      "market_value": 21474.0,
+      "float_pnl": -208.59,
+      "float_ret": -0.0096,
       "tp_price": 37.83,
       "sl_price": null
     }
   ],
   "trades": [],
   "action_logs": [
+    {
+      "date": "2026-12-16",
+      "time": "15:05",
+      "step": "1505",
+      "idx_info": "上证收盘 3622.14 (-0.15%)",
+      "summary": "收盘总资产 99,828.97元 | 今日 -171.03元 (-0.17%) | 累计 -171.03元 (-0.17%) | 仓位 21.5%",
+      "actions": [
+        "收盘总资产 99,828.97元 | 今日 -171.03元 (-0.17%) | 累计 -171.03元 (-0.17%) | 仓位 21.5%"
+      ]
+    },
     {
       "date": "2026-12-16",
       "time": "14:52",
@@ -94,8 +104,22 @@
       "cum_pnl": 0.0,
       "cum_ret": 0.0,
       "pos_ratio": 0.0
+    },
+    {
+      "date": "2026-12-16",
+      "total_equity": 99828.97,
+      "wave_equity": 50000.0,
+      "tail_equity": 49828.97,
+      "idx_close": 3622.14,
+      "idx_nav": 0.99851,
+      "total_nav": 0.99829,
+      "day_pnl": -171.03,
+      "day_ret": -0.0017,
+      "cum_pnl": -171.03,
+      "cum_ret": -0.0017,
+      "pos_ratio": 0.2151
     }
   ],
-  "exported_at": "2026-12-16 14:52:14",
+  "exported_at": "2026-12-16 15:13:01",
   "hosting_mode": "static"
 }
