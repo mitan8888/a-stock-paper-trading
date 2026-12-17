@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-16 15:13:00",
+  "quote_time": "2026-12-17 14:00:48",
   "base_idx_close": 3627.56,
-  "idx_close": 3622.14,
-  "idx_ret_pct": -0.15,
-  "idx_nav_now": 0.99851,
+  "idx_close": 3620.92,
+  "idx_ret_pct": -0.03,
+  "idx_nav_now": 0.99817,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 99828.97,
-  "total_cash": 78354.97,
-  "total_mv": 21474.0,
-  "pos_ratio": 0.2151,
-  "day_pnl": -171.03,
-  "day_ret": -0.0017,
-  "cum_pnl": -171.03,
-  "cum_ret": -0.0017,
+  "total_equity": 99877.82,
+  "total_cash": 51007.82,
+  "total_mv": 48870.0,
+  "pos_ratio": 0.4893,
+  "day_pnl": 48.85,
+  "day_ret": 0.0005,
+  "cum_pnl": -122.18,
+  "cum_ret": -0.0012,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -25,10 +25,10 @@
   "sub_tail": {
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
-    "cash": 28354.97,
-    "equity": 49828.97,
-    "ret": -0.0034,
-    "pos_count": 1
+    "cash": 1007.82,
+    "equity": 49877.82,
+    "ret": -0.0024,
+    "pos_count": 2
   },
   "positions": [
     {
@@ -41,16 +41,43 @@
       "shares": 600,
       "buy_price": 36.07,
       "cost_total": 21645.03,
-      "cur_price": 35.79,
-      "market_value": 21474.0,
-      "float_pnl": -208.59,
-      "float_ret": -0.0096,
+      "cur_price": 35.91,
+      "market_value": 21546.0,
+      "float_pnl": -136.72,
+      "float_ret": -0.0063,
       "tp_price": 37.83,
+      "sl_price": null
+    },
+    {
+      "sub": "sub_tail",
+      "sub_name": "子仓B·尾盘",
+      "symbol": "sz002396",
+      "name": "星网锐捷",
+      "buy_date": "2026-12-17",
+      "buy_time": "14:00",
+      "shares": 1100,
+      "buy_price": 24.85,
+      "cost_total": 27347.15,
+      "cur_price": 24.84,
+      "market_value": 27324.0,
+      "float_pnl": -70.95,
+      "float_ret": -0.0026,
+      "tp_price": 26.07,
       "sl_price": null
     }
   ],
   "trades": [],
   "action_logs": [
+    {
+      "date": "2026-12-17",
+      "time": "14:00",
+      "step": "1400",
+      "idx_info": "上证 3621.04 (-0.03%) | 活跃股上涨 55.6%",
+      "summary": "【子仓B买入】14:00 买入 星网锐捷(sz002396) 1100股 @ 24.85（耗资27347元，预设次日止盈 26.07）",
+      "actions": [
+        "【子仓B买入】14:00 买入 星网锐捷(sz002396) 1100股 @ 24.85（耗资27347元，预设次日止盈 26.07）"
+      ]
+    },
     {
       "date": "2026-12-16",
       "time": "15:05",
@@ -120,6 +147,6 @@
       "pos_ratio": 0.2151
     }
   ],
-  "exported_at": "2026-12-16 15:13:01",
+  "exported_at": "2026-12-17 14:00:50",
   "hosting_mode": "static"
 }
