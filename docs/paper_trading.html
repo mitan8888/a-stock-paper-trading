@@ -224,7 +224,23 @@
   }
   .slot-dot.used { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
   .sub-box.tail .slot-dot.used { background: var(--down); box-shadow: 0 0 6px var(--down); }
-  .sub-rule { font-size: 11px; color: var(--muted); margin-top: 6px; opacity: 0.9; }
+  .sub-rule { font-size: 11px; color: var(--muted); margin-top: 6px; opacity: 0.92; line-height: 1.5; }
+  .rule-btn {
+    border: 1px solid var(--border); background: var(--pill-bg); color: var(--text-2);
+    font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .rule-btn:hover { border-color: var(--border-hi); color: var(--accent); }
+  .sub-detail {
+    display: none; margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: var(--pill-bg); border: 1px solid var(--border); font-size: 11.5px; color: var(--text-2);
+    line-height: 1.55;
+  }
+  .sub-detail.open { display: block; }
+  .sub-detail div { margin-bottom: 3px; }
+  .sub-detail div:last-child { margin-bottom: 0; }
+  .sub-detail strong { color: var(--accent); }
+  .sub-box.tail .sub-detail strong { color: var(--down); }
 
   /* 资金分布条 */
   .alloc-box {
@@ -480,7 +496,10 @@
         <div class="sub-box">
           <div class="sub-top">
             <span class="sub-name">子仓 A · 策略 2（量价共振波段）</span>
-            <span class="sub-time">14:52 调仓</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span class="sub-time">14:52 调仓</span>
+              <button type="button" class="rule-btn" onclick="toggleRule('ruleWave', this)">📖 完整规则</button>
+            </div>
           </div>
           <div class="sub-nums">
             <span class="sub-eq num" id="wEq">--</span>
@@ -490,13 +509,22 @@
             <span id="wCash">可用现金 --</span>
             <span class="slots" id="wSlots">持仓槽位 --</span>
           </div>
-          <div class="sub-rule">上证 &gt; MA20 才买，最多 3 只等权；跌破 MA20 或亏 -6% 止损，大盘破 MA20 清仓逃顶。</div>
+          <div class="sub-rule">买：上证 &gt; MA20 时，选均线多头+放量&gt;1.15倍+20日涨5~30%+日额&gt;2亿的前3强；卖：破MA20 / 亏-6% / 大盘破MA20逃顶。</div>
+          <div class="sub-detail" id="ruleWave">
+            <div><strong>① 大盘开关（14:52）：</strong>上证指数 &gt; 20日均线(MA20) 才允许开新仓；跌破 MA20 立即清仓逃顶。</div>
+            <div><strong>② 选股条件（主板450只池）：</strong>现价 &gt; MA10 &gt; MA20 &gt; MA60（多头排列）+ 近5日均量 &gt; 1.15×近20日均量 + 20日涨幅 +5%~+30% + 日均成交额 &gt; 2亿 + 当日未涨停。</div>
+            <div><strong>③ 排序分仓：</strong>按「20日涨幅 ÷ 波动率」从高到低选前 3 只等权买入（100股整手，不足顺延）。</div>
+            <div><strong>④ 卖出铁律（T+1，14:52）：</strong>个股亏 -6% 硬止损、收盘跌破个股 MA20 止盈、或大盘破 MA20 全仓清仓。</div>
+          </div>
         </div>
 
         <div class="sub-box tail">
           <div class="sub-top">
             <span class="sub-name">子仓 B · 策略 3（14:00 尾盘精选）</span>
-            <span class="sub-time">14:00 买 / 次日出</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span class="sub-time">14:00 买 / 次日出</span>
+              <button type="button" class="rule-btn" onclick="toggleRule('ruleTail', this)">📖 完整规则</button>
+            </div>
           </div>
           <div class="sub-nums">
             <span class="sub-eq num" id="tEq">--</span>
@@ -506,7 +534,13 @@
             <span id="tCash">可用现金 --</span>
             <span class="slots" id="tSlots">持仓槽位 --</span>
           </div>
-          <div class="sub-rule">14:00 看市场强弱买 0/1/2 只；次日盘中赚到 +5% 止盈，未达标则次日 14:52 强平。</div>
+          <div class="sub-rule">买：14:00 看情绪买0/1/2只，挑涨幅+1%~+5.5%、站稳均价线与开盘价上方、量比&gt;1.0最强股；卖：次日+5%止盈，未达标14:52清仓。</div>
+          <div class="sub-detail" id="ruleTail">
+            <div><strong>① 大盘情绪定仓位（14:00）：</strong>强行情（上证≥+0.3% 且活跃股上涨≥58%）买 2 只满仓；温和行情（上证≥-0.2% 且上涨≥45%）买 1 只半仓；其余弱势坚决买 0 只空仓休息。</div>
+            <div><strong>② 选股条件（160只高流动性池）：</strong>14:00 当日涨幅在 <strong>+1.0% ~ +5.5%</strong>（温和强势不追涨停）+ 现价站稳 <strong>分时均价线(VWAP)与开盘价上方</strong> + <strong>实时折算量比 &gt; 1.0</strong>。</div>
+            <div><strong>③ 排序分仓：</strong>按「日内涨幅与量比综合动量分」从高到低选前 1~2 只等权买整手（不足1手顺延下一只）。</div>
+            <div><strong>④ 卖出铁律（T+1，次日）：</strong>次日开盘或盘中涨到 <strong>+5.0%</strong> 立即止盈落袋；若一直未触及，则在次日 <strong>14:52</strong> 收盘前无条件平仓，绝不恋战。</div>
+          </div>
         </div>
 
         <div class="alloc-box">
@@ -1637,6 +1671,13 @@ document.querySelectorAll("#drRangeSeg .seg-btn").forEach(btn => {
     if (bars.length) renderDrawerChart(drSymbol, bars);
   });
 });
+
+window.toggleRule = function(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = el.classList.toggle("open");
+  if (btn) btn.textContent = open ? "🔼 收起规则" : "📖 完整规则";
+};
 
 loadPaper();
 </script>
