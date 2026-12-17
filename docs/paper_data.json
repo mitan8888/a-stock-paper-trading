@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-17 14:52:09",
+  "quote_time": "2026-12-17 15:12:00",
   "base_idx_close": 3627.56,
-  "idx_close": 3614.94,
-  "idx_ret_pct": -0.2,
-  "idx_nav_now": 0.99652,
+  "idx_close": 3616.04,
+  "idx_ret_pct": -0.17,
+  "idx_nav_now": 0.99682,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 99434.57,
+  "total_equity": 99478.57,
   "total_cash": 72264.57,
-  "total_mv": 27170.0,
-  "pos_ratio": 0.2732,
-  "day_pnl": -394.4,
-  "day_ret": -0.004,
-  "cum_pnl": -565.43,
-  "cum_ret": -0.0057,
+  "total_mv": 27214.0,
+  "pos_ratio": 0.2736,
+  "day_pnl": -350.4,
+  "day_ret": -0.0035,
+  "cum_pnl": -521.43,
+  "cum_ret": -0.0052,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -26,8 +26,8 @@
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
     "cash": 22264.57,
-    "equity": 49434.57,
-    "ret": -0.0113,
+    "equity": 49478.57,
+    "ret": -0.0104,
     "pos_count": 1
   },
   "positions": [
@@ -41,10 +41,10 @@
       "shares": 1100,
       "buy_price": 24.85,
       "cost_total": 27347.15,
-      "cur_price": 24.7,
-      "market_value": 27170.0,
-      "float_pnl": -224.68,
-      "float_ret": -0.0082,
+      "cur_price": 24.74,
+      "market_value": 27214.0,
+      "float_pnl": -180.75,
+      "float_ret": -0.0066,
       "tp_price": 26.07,
       "sl_price": null
     }
@@ -69,6 +69,16 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-17",
+      "time": "15:05",
+      "step": "1505",
+      "idx_info": "上证收盘 3616.04 (-0.17%)",
+      "summary": "收盘总资产 99,478.57元 | 今日 -350.40元 (-0.35%) | 累计 -521.43元 (-0.52%) | 仓位 27.4%",
+      "actions": [
+        "收盘总资产 99,478.57元 | 今日 -350.40元 (-0.35%) | 累计 -521.43元 (-0.52%) | 仓位 27.4%"
+      ]
+    },
     {
       "date": "2026-12-17",
       "time": "14:52",
@@ -157,8 +167,22 @@
       "cum_pnl": -171.03,
       "cum_ret": -0.0017,
       "pos_ratio": 0.2151
+    },
+    {
+      "date": "2026-12-17",
+      "total_equity": 99478.57,
+      "wave_equity": 50000.0,
+      "tail_equity": 49478.57,
+      "idx_close": 3616.04,
+      "idx_nav": 0.99682,
+      "total_nav": 0.99479,
+      "day_pnl": -350.4,
+      "day_ret": -0.0035,
+      "cum_pnl": -521.43,
+      "cum_ret": -0.0052,
+      "pos_ratio": 0.2736
     }
   ],
-  "exported_at": "2026-12-17 14:52:12",
+  "exported_at": "2026-12-17 15:12:23",
   "hosting_mode": "static"
 }
