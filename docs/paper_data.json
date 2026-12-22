@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-22 14:00:39",
+  "quote_time": "2026-12-22 14:52:12",
   "base_idx_close": 3627.56,
-  "idx_close": 3606.17,
-  "idx_ret_pct": -0.5,
-  "idx_nav_now": 0.9941,
+  "idx_close": 3599.4,
+  "idx_ret_pct": -0.69,
+  "idx_nav_now": 0.99224,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 99412.16,
-  "total_cash": 75322.16,
-  "total_mv": 24090.0,
-  "pos_ratio": 0.2423,
-  "day_pnl": -110.0,
-  "day_ret": -0.0011,
-  "cum_pnl": -587.84,
-  "cum_ret": -0.0059,
+  "total_equity": 99370.02,
+  "total_cash": 99370.02,
+  "total_mv": 0.0,
+  "pos_ratio": 0.0,
+  "day_pnl": -152.14,
+  "day_ret": -0.0015,
+  "cum_pnl": -629.98,
+  "cum_ret": -0.0063,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -25,12 +25,13 @@
   "sub_tail": {
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
-    "cash": 25322.16,
-    "equity": 49412.16,
-    "ret": -0.0118,
-    "pos_count": 1
+    "cash": 49370.02,
+    "equity": 49370.02,
+    "ret": -0.0126,
+    "pos_count": 0
   },
-  "positions": [
+  "positions": [],
+  "trades": [
     {
       "sub": "sub_tail",
       "sub_name": "子仓B·尾盘",
@@ -38,18 +39,16 @@
       "name": "恒生电子",
       "buy_date": "2026-12-21",
       "buy_time": "14:00",
-      "shares": 1000,
       "buy_price": 24.0,
-      "cost_total": 24009.98,
-      "cur_price": 24.09,
-      "market_value": 24090.0,
-      "float_pnl": 37.88,
-      "float_ret": 0.0016,
-      "tp_price": 25.18,
-      "sl_price": null
-    }
-  ],
-  "trades": [
+      "shares": 1000,
+      "sell_date": "2026-12-22",
+      "sell_time": "14:52",
+      "sell_price": 24.07,
+      "net_pnl": 37.88,
+      "net_return": 0.0016,
+      "fee": 18.05,
+      "reason": "次日尾盘强走"
+    },
     {
       "sub": "sub_tail",
       "sub_name": "子仓B·尾盘",
@@ -86,6 +85,17 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-22",
+      "time": "14:52",
+      "step": "1452",
+      "idx_info": "上证 3599.87 | MA20 3616.87",
+      "summary": "【子仓B平仓】14:52 卖出 恒生电子(sh600570) 1000股 @ 24.07，净盈亏 +37.88元 (+0.16%) [次日尾盘强走]；【子仓A逃顶空仓】上证 3599.87 < MA20 3616.87，今日不开新仓",
+      "actions": [
+        "【子仓B平仓】14:52 卖出 恒生电子(sh600570) 1000股 @ 24.07，净盈亏 +37.88元 (+0.16%) [次日尾盘强走]",
+        "【子仓A逃顶空仓】上证 3599.87 < MA20 3616.87，今日不开新仓"
+      ]
+    },
     {
       "date": "2026-12-22",
       "time": "14:00",
@@ -299,6 +309,6 @@
       "pos_ratio": 0.2432
     }
   ],
-  "exported_at": "2026-12-22 14:00:41",
+  "exported_at": "2026-12-22 14:52:13",
   "hosting_mode": "static"
 }
