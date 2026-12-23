@@ -1,17 +1,17 @@
 {
-  "quote_time": "2026-12-22 15:12:00",
+  "quote_time": "2026-12-23 14:00:42",
   "base_idx_close": 3627.56,
-  "idx_close": 3603.06,
-  "idx_ret_pct": -0.58,
-  "idx_nav_now": 0.99325,
+  "idx_close": 3580.04,
+  "idx_ret_pct": -0.64,
+  "idx_nav_now": 0.9869,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
   "total_equity": 99370.02,
   "total_cash": 99370.02,
   "total_mv": 0.0,
   "pos_ratio": 0.0,
-  "day_pnl": -152.14,
-  "day_ret": -0.0015,
+  "day_pnl": 0.0,
+  "day_ret": 0.0,
   "cum_pnl": -629.98,
   "cum_ret": -0.0063,
   "sub_wave": {
@@ -85,6 +85,16 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-23",
+      "time": "14:00",
+      "step": "1400",
+      "idx_info": "上证 3580.36 (-0.63%) | 活跃股上涨 28.7%",
+      "summary": "【子仓B观望】弱势行情（建议空仓，买 0 只）（上证 -0.63%，上涨占比 28.7%），今日不买入",
+      "actions": [
+        "【子仓B观望】弱势行情（建议空仓，买 0 只）（上证 -0.63%，上涨占比 28.7%），今日不买入"
+      ]
+    },
     {
       "date": "2026-12-22",
       "time": "15:05",
@@ -333,6 +343,6 @@
       "pos_ratio": 0.0
     }
   ],
-  "exported_at": "2026-12-22 15:12:48",
+  "exported_at": "2026-12-23 14:00:44",
   "hosting_mode": "static"
 }
