@@ -1,9 +1,9 @@
 {
-  "quote_time": "2026-12-23 14:52:09",
+  "quote_time": "2026-12-23 15:13:00",
   "base_idx_close": 3627.56,
-  "idx_close": 3577.15,
-  "idx_ret_pct": -0.72,
-  "idx_nav_now": 0.9861,
+  "idx_close": 3578.63,
+  "idx_ret_pct": -0.68,
+  "idx_nav_now": 0.98651,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
   "total_equity": 99370.02,
@@ -85,6 +85,16 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-23",
+      "time": "15:05",
+      "step": "1505",
+      "idx_info": "上证收盘 3578.63 (-0.68%)",
+      "summary": "收盘总资产 99,370.02元 | 今日 +0.00元 (+0.00%) | 累计 -629.98元 (-0.63%) | 仓位 0.0%",
+      "actions": [
+        "收盘总资产 99,370.02元 | 今日 +0.00元 (+0.00%) | 累计 -629.98元 (-0.63%) | 仓位 0.0%"
+      ]
+    },
     {
       "date": "2026-12-23",
       "time": "14:52",
@@ -351,8 +361,22 @@
       "cum_pnl": -629.98,
       "cum_ret": -0.0063,
       "pos_ratio": 0.0
+    },
+    {
+      "date": "2026-12-23",
+      "total_equity": 99370.02,
+      "wave_equity": 50000.0,
+      "tail_equity": 49370.02,
+      "idx_close": 3578.63,
+      "idx_nav": 0.98651,
+      "total_nav": 0.9937,
+      "day_pnl": 0.0,
+      "day_ret": 0.0,
+      "cum_pnl": -629.98,
+      "cum_ret": -0.0063,
+      "pos_ratio": 0.0
     }
   ],
-  "exported_at": "2026-12-23 14:52:11",
+  "exported_at": "2026-12-23 15:13:12",
   "hosting_mode": "static"
 }
