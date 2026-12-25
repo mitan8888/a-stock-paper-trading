@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-24 15:13:00",
+  "quote_time": "2026-12-25 14:00:42",
   "base_idx_close": 3627.56,
-  "idx_close": 3583.72,
-  "idx_ret_pct": 0.14,
-  "idx_nav_now": 0.98791,
+  "idx_close": 3564.24,
+  "idx_ret_pct": -0.54,
+  "idx_nav_now": 0.98254,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 99355.0,
+  "total_equity": 99007.0,
   "total_cash": 77731.0,
-  "total_mv": 21624.0,
-  "pos_ratio": 0.2176,
-  "day_pnl": -15.02,
-  "day_ret": -0.0002,
-  "cum_pnl": -645.0,
-  "cum_ret": -0.0065,
+  "total_mv": 21276.0,
+  "pos_ratio": 0.2149,
+  "day_pnl": -348.0,
+  "day_ret": -0.0035,
+  "cum_pnl": -993.0,
+  "cum_ret": -0.0099,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -26,8 +26,8 @@
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
     "cash": 27731.0,
-    "equity": 49355.0,
-    "ret": -0.0129,
+    "equity": 49007.0,
+    "ret": -0.0199,
     "pos_count": 1
   },
   "positions": [
@@ -41,10 +41,10 @@
       "shares": 600,
       "buy_price": 36.06,
       "cost_total": 21639.02,
-      "cur_price": 36.04,
-      "market_value": 21624.0,
-      "float_pnl": -52.85,
-      "float_ret": -0.0024,
+      "cur_price": 35.46,
+      "market_value": 21276.0,
+      "float_pnl": -400.24,
+      "float_ret": -0.0185,
       "tp_price": 37.82,
       "sl_price": null
     }
@@ -103,6 +103,16 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-25",
+      "time": "14:00",
+      "step": "1400",
+      "idx_info": "上证 3564.13 (-0.55%) | 活跃股上涨 23.8%",
+      "summary": "【子仓B观望】弱势行情（建议空仓，买 0 只）（上证 -0.55%，上涨占比 23.8%），今日不买入",
+      "actions": [
+        "【子仓B观望】弱势行情（建议空仓，买 0 只）（上证 -0.55%，上涨占比 23.8%），今日不买入"
+      ]
+    },
     {
       "date": "2026-12-24",
       "time": "15:05",
@@ -439,6 +449,6 @@
       "pos_ratio": 0.2176
     }
   ],
-  "exported_at": "2026-12-24 15:13:07",
+  "exported_at": "2026-12-25 14:00:46",
   "hosting_mode": "static"
 }
