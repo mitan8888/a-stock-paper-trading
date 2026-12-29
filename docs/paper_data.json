@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-28 15:15:00",
+  "quote_time": "2026-12-29 14:00:39",
   "base_idx_close": 3627.56,
-  "idx_close": 3553.67,
-  "idx_ret_pct": -0.11,
-  "idx_nav_now": 0.97963,
+  "idx_close": 3561.53,
+  "idx_ret_pct": 0.22,
+  "idx_nav_now": 0.9818,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 98939.84,
-  "total_cash": 98939.84,
-  "total_mv": 0.0,
-  "pos_ratio": 0.0,
-  "day_pnl": 0.0,
-  "day_ret": 0.0,
-  "cum_pnl": -1060.16,
-  "cum_ret": -0.0106,
+  "total_equity": 98903.72,
+  "total_cash": 75621.72,
+  "total_mv": 23282.0,
+  "pos_ratio": 0.2354,
+  "day_pnl": -36.12,
+  "day_ret": -0.0004,
+  "cum_pnl": -1096.28,
+  "cum_ret": -0.011,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -25,12 +25,30 @@
   "sub_tail": {
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
-    "cash": 48939.84,
-    "equity": 48939.84,
-    "ret": -0.0212,
-    "pos_count": 0
+    "cash": 25621.72,
+    "equity": 48903.72,
+    "ret": -0.0219,
+    "pos_count": 1
   },
-  "positions": [],
+  "positions": [
+    {
+      "sub": "sub_tail",
+      "sub_name": "子仓B·尾盘",
+      "symbol": "sh600988",
+      "name": "赤峰黄金",
+      "buy_date": "2026-12-29",
+      "buy_time": "14:00",
+      "shares": 700,
+      "buy_price": 33.3,
+      "cost_total": 23318.12,
+      "cur_price": 33.26,
+      "market_value": 23282.0,
+      "float_pnl": -76.85,
+      "float_ret": -0.0033,
+      "tp_price": 34.93,
+      "sl_price": null
+    }
+  ],
   "trades": [
     {
       "sub": "sub_tail",
@@ -102,6 +120,16 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-29",
+      "time": "14:00",
+      "step": "1400",
+      "idx_info": "上证 3561.41 (+0.22%) | 活跃股上涨 69.4%",
+      "summary": "【子仓B买入】14:00 买入 赤峰黄金(sh600988) 700股 @ 33.30（耗资23318元，预设次日止盈 34.93）",
+      "actions": [
+        "【子仓B买入】14:00 买入 赤峰黄金(sh600988) 700股 @ 33.30（耗资23318元，预设次日止盈 34.93）"
+      ]
+    },
     {
       "date": "2026-12-28",
       "time": "15:05",
@@ -527,6 +555,6 @@
       "pos_ratio": 0.0
     }
   ],
-  "exported_at": "2026-12-28 15:15:34",
+  "exported_at": "2026-12-29 14:00:43",
   "hosting_mode": "static"
 }
