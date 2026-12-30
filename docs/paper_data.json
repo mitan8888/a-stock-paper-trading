@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-30 14:00:36",
+  "quote_time": "2026-12-30 14:52:09",
   "base_idx_close": 3627.56,
-  "idx_close": 3588.79,
-  "idx_ret_pct": 0.74,
-  "idx_nav_now": 0.98931,
+  "idx_close": 3583.43,
+  "idx_ret_pct": 0.59,
+  "idx_nav_now": 0.98783,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 98819.72,
-  "total_cash": 75621.72,
-  "total_mv": 23198.0,
-  "pos_ratio": 0.2348,
-  "day_pnl": -42.0,
-  "day_ret": -0.0004,
-  "cum_pnl": -1180.28,
-  "cum_ret": -0.0118,
+  "total_equity": 98681.31,
+  "total_cash": 98681.31,
+  "total_mv": 0.0,
+  "pos_ratio": 0.0,
+  "day_pnl": -180.41,
+  "day_ret": -0.0018,
+  "cum_pnl": -1318.69,
+  "cum_ret": -0.0132,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -25,12 +25,13 @@
   "sub_tail": {
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
-    "cash": 25621.72,
-    "equity": 48819.72,
-    "ret": -0.0236,
-    "pos_count": 1
+    "cash": 48681.31,
+    "equity": 48681.31,
+    "ret": -0.0264,
+    "pos_count": 0
   },
-  "positions": [
+  "positions": [],
+  "trades": [
     {
       "sub": "sub_tail",
       "sub_name": "子仓B·尾盘",
@@ -38,18 +39,16 @@
       "name": "赤峰黄金",
       "buy_date": "2026-12-29",
       "buy_time": "14:00",
-      "shares": 700,
       "buy_price": 33.3,
-      "cost_total": 23318.12,
-      "cur_price": 33.14,
-      "market_value": 23198.0,
-      "float_pnl": -160.7,
-      "float_ret": -0.0069,
-      "tp_price": 34.93,
-      "sl_price": null
-    }
-  ],
-  "trades": [
+      "shares": 700,
+      "sell_date": "2026-12-30",
+      "sell_time": "14:52",
+      "sell_price": 32.97,
+      "net_pnl": -258.53,
+      "net_return": -0.0111,
+      "fee": 17.31,
+      "reason": "次日尾盘强走"
+    },
     {
       "sub": "sub_tail",
       "sub_name": "子仓B·尾盘",
@@ -120,6 +119,17 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-30",
+      "time": "14:52",
+      "step": "1452",
+      "idx_info": "上证 3584.23 | MA20 3610.28",
+      "summary": "【子仓B平仓】14:52 卖出 赤峰黄金(sh600988) 700股 @ 32.97，净盈亏 -258.53元 (-1.11%) [次日尾盘强走]；【子仓A逃顶空仓】上证 3584.23 < MA20 3610.28，今日不开新仓",
+      "actions": [
+        "【子仓B平仓】14:52 卖出 赤峰黄金(sh600988) 700股 @ 32.97，净盈亏 -258.53元 (-1.11%) [次日尾盘强走]",
+        "【子仓A逃顶空仓】上证 3584.23 < MA20 3610.28，今日不开新仓"
+      ]
+    },
     {
       "date": "2026-12-30",
       "time": "14:00",
@@ -599,6 +609,6 @@
       "pos_ratio": 0.2351
     }
   ],
-  "exported_at": "2026-12-30 14:00:41",
+  "exported_at": "2026-12-30 14:52:11",
   "hosting_mode": "static"
 }
