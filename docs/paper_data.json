@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-31 14:00:42",
+  "quote_time": "2026-12-31 14:53:03",
   "base_idx_close": 3627.56,
-  "idx_close": 3602.12,
-  "idx_ret_pct": 0.52,
-  "idx_nav_now": 0.99299,
+  "idx_close": 3612.99,
+  "idx_ret_pct": 0.82,
+  "idx_nav_now": 0.99598,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 98631.83,
+  "total_equity": 98613.83,
   "total_cash": 51041.83,
-  "total_mv": 47590.0,
-  "pos_ratio": 0.4825,
-  "day_pnl": -49.48,
-  "day_ret": -0.0005,
-  "cum_pnl": -1368.17,
-  "cum_ret": -0.0137,
+  "total_mv": 47572.0,
+  "pos_ratio": 0.4824,
+  "day_pnl": -67.48,
+  "day_ret": -0.0007,
+  "cum_pnl": -1386.17,
+  "cum_ret": -0.0139,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -26,8 +26,8 @@
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
     "cash": 1041.83,
-    "equity": 48631.83,
-    "ret": -0.0274,
+    "equity": 48613.83,
+    "ret": -0.0277,
     "pos_count": 2
   },
   "positions": [
@@ -41,10 +41,10 @@
       "shares": 1000,
       "buy_price": 23.53,
       "cost_total": 23539.39,
-      "cur_price": 23.52,
-      "market_value": 23520.0,
-      "float_pnl": -60.53,
-      "float_ret": -0.0026,
+      "cur_price": 23.56,
+      "market_value": 23560.0,
+      "float_pnl": -20.6,
+      "float_ret": -0.0009,
       "tp_price": 24.69,
       "sl_price": null
     },
@@ -58,10 +58,10 @@
       "shares": 5800,
       "buy_price": 4.15,
       "cost_total": 24100.09,
-      "cur_price": 4.15,
-      "market_value": 24070.0,
-      "float_pnl": -72.19,
-      "float_ret": -0.003,
+      "cur_price": 4.14,
+      "market_value": 24012.0,
+      "float_pnl": -130.09,
+      "float_ret": -0.0054,
       "tp_price": 4.36,
       "sl_price": null
     }
@@ -154,6 +154,16 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-31",
+      "time": "14:52",
+      "step": "1452",
+      "idx_info": "上证 3614.44 | MA20 3607.77",
+      "summary": "【子仓A观望】大盘 > MA20 但今日无满足量价共振+预算条件的新股",
+      "actions": [
+        "【子仓A观望】大盘 > MA20 但今日无满足量价共振+预算条件的新股"
+      ]
+    },
     {
       "date": "2026-12-31",
       "time": "14:00",
@@ -679,6 +689,6 @@
       "pos_ratio": 0.0
     }
   ],
-  "exported_at": "2026-12-31 14:00:44",
+  "exported_at": "2026-12-31 14:53:04",
   "hosting_mode": "static"
 }
