@@ -1,19 +1,19 @@
 {
-  "quote_time": "2026-12-30 15:12:00",
+  "quote_time": "2026-12-31 14:00:42",
   "base_idx_close": 3627.56,
-  "idx_close": 3583.57,
-  "idx_ret_pct": 0.59,
-  "idx_nav_now": 0.98787,
+  "idx_close": 3602.12,
+  "idx_ret_pct": 0.52,
+  "idx_nav_now": 0.99299,
   "initial_capital": 100000.0,
   "init_date": "2026-12-15",
-  "total_equity": 98681.31,
-  "total_cash": 98681.31,
-  "total_mv": 0.0,
-  "pos_ratio": 0.0,
-  "day_pnl": -180.41,
-  "day_ret": -0.0018,
-  "cum_pnl": -1318.69,
-  "cum_ret": -0.0132,
+  "total_equity": 98631.83,
+  "total_cash": 51041.83,
+  "total_mv": 47590.0,
+  "pos_ratio": 0.4825,
+  "day_pnl": -49.48,
+  "day_ret": -0.0005,
+  "cum_pnl": -1368.17,
+  "cum_ret": -0.0137,
   "sub_wave": {
     "name": "子仓A · 策略2 (量价共振MA20波段)",
     "initial_cash": 50000.0,
@@ -25,12 +25,47 @@
   "sub_tail": {
     "name": "子仓B · 策略3 (14:00尾盘精选+5%止盈)",
     "initial_cash": 50000.0,
-    "cash": 48681.31,
-    "equity": 48681.31,
-    "ret": -0.0264,
-    "pos_count": 0
+    "cash": 1041.83,
+    "equity": 48631.83,
+    "ret": -0.0274,
+    "pos_count": 2
   },
-  "positions": [],
+  "positions": [
+    {
+      "sub": "sub_tail",
+      "sub_name": "子仓B·尾盘",
+      "symbol": "sz002261",
+      "name": "拓维信息",
+      "buy_date": "2026-12-31",
+      "buy_time": "14:00",
+      "shares": 1000,
+      "buy_price": 23.53,
+      "cost_total": 23539.39,
+      "cur_price": 23.52,
+      "market_value": 23520.0,
+      "float_pnl": -60.53,
+      "float_ret": -0.0026,
+      "tp_price": 24.69,
+      "sl_price": null
+    },
+    {
+      "sub": "sub_tail",
+      "sub_name": "子仓B·尾盘",
+      "symbol": "sz300324",
+      "name": "旋极信息",
+      "buy_date": "2026-12-31",
+      "buy_time": "14:00",
+      "shares": 5800,
+      "buy_price": 4.15,
+      "cost_total": 24100.09,
+      "cur_price": 4.15,
+      "market_value": 24070.0,
+      "float_pnl": -72.19,
+      "float_ret": -0.003,
+      "tp_price": 4.36,
+      "sl_price": null
+    }
+  ],
   "trades": [
     {
       "sub": "sub_tail",
@@ -119,6 +154,17 @@
     }
   ],
   "action_logs": [
+    {
+      "date": "2026-12-31",
+      "time": "14:00",
+      "step": "1400",
+      "idx_info": "上证 3602.57 (+0.53%) | 活跃股上涨 69.4%",
+      "summary": "【子仓B买入】14:00 买入 拓维信息(sz002261) 1000股 @ 23.53（耗资23539元，预设次日止盈 24.69）；【子仓B买入】14:00 买入 旋极信息(sz300324) 5800股 @ 4.15（耗资24100元，预设次日止盈 4.36）",
+      "actions": [
+        "【子仓B买入】14:00 买入 拓维信息(sz002261) 1000股 @ 23.53（耗资23539元，预设次日止盈 24.69）",
+        "【子仓B买入】14:00 买入 旋极信息(sz300324) 5800股 @ 4.15（耗资24100元，预设次日止盈 4.36）"
+      ]
+    },
     {
       "date": "2026-12-30",
       "time": "15:05",
@@ -633,6 +679,6 @@
       "pos_ratio": 0.0
     }
   ],
-  "exported_at": "2026-12-30 15:12:50",
+  "exported_at": "2026-12-31 14:00:44",
   "hosting_mode": "static"
 }
