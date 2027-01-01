@@ -1,14 +1,14 @@
 {
   "quote_date": "2026-12-31",
-  "quote_time": "2026-12-31 15:12:00",
+  "quote_time": "2026-12-31 16:14:27",
   "idx_close": 3610.97,
   "idx_ret_pct": 0.76,
   "idx_ma10": 3587.79,
   "idx_ma20": 3607.6,
   "up_ratio_pct": 74.4,
-  "elapsed_sec": 2.5,
-  "session_note": "当前为收盘/休市后最新报价（均线基底已同步至 2026-12-30）",
-  "exported_at": "2026-12-31 15:13:02",
+  "elapsed_sec": 1.84,
+  "session_note": "当前为收盘/休市后最新报价（均线基底已同步至 2026-12-31）",
+  "exported_at": "2027-01-01 14:00:41",
   "P1_sharpe_ma10_trail8": {
     "regime": "允许开仓（上证 > MA10 3587.8）",
     "picks": [
